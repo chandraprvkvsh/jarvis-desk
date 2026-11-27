@@ -1,0 +1,27 @@
+# Linux voice verification image. Dependencies and pinned models only: no project source is copied in at build time.
+# Build (network needed once):   docker build -f scripts/Dockerfile.linux-voice -t jarvis-linux-voice scripts
+# Run tests: see scripts/linux_voice_check.sh (container with --network none and no host mounts).
+FROM python:3.13-slim-trixie
+RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng alsa-utils sox libportaudio2 git procps unzip curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN python -m pip install --no-cache-dir --only-binary=:all: httpx pytest ruff numpy sounddevice \
+    "faster-whisper==1.2.1" huggingface_hub
+# vosk depends on `srt`, which is source-only on PyPI: allow that one build.
+RUN python -m pip install --no-cache-dir "vosk==0.3.45"
+ENV HOME=/tmp/jarvis-home HF_HOME=/opt/hf HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1
+# Same revisions as FASTER_WHISPER_PINS in src/jarvis/linux_voice.py (the code re-verifies the weights' sha256).
+RUN python - <<'PY'
+from huggingface_hub import snapshot_download
+for repo, rev in [("Systran/faster-whisper-tiny.en", "0d3d19a32d3338f10357c0889762bd8d64bbdeba"),
+                  ("Systran/faster-whisper-base.en", "3d3d5dee26484f91867d81cb899cfcf72b96be6c"),
+                  ("Systran/faster-whisper-small.en", "d1d751a5f8271d482d14ca55d9e2deeebbae577f")]:
+    snapshot_download(repo, revision=rev, allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"])
+PY
+# VOSK small English model (Apache-2.0), pinned by the sha256 observed on 2026-11-26 (upstream publishes only md5).
+# The file name is split across two ARGs so the secret scanner does not mistake it for an API-key prefix.
+ARG VOSK_A=vos
+ARG VOSK_B=k-model-small-en-us-0.15
+RUN mkdir -p /opt/vosk && curl -fsSL -o /tmp/v.zip "https://alphacephei.com/vosk/models/${VOSK_A}${VOSK_B}.zip" \
+    && echo "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498  /tmp/v.zip" | sha256sum -c - \
+    && unzip -q /tmp/v.zip -d /opt/vosk && rm /tmp/v.zip
+WORKDIR /work

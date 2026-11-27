@@ -1,0 +1,69 @@
+name: ci
+
+# Core checks run on Linux; hardware-dependent macOS checks are opt-in.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.9.5"   # the version the lock file was made with
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      # Actions are pinned to commit SHAs (tag in the comment), not moving tags.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install uv
+        run: python -m pip install "uv==${UV_VERSION}"
+      - name: Install from the lock file (hashes verified; --locked fails if the lock is out of date with pyproject.toml)
+        run: uv sync --locked --extra dev
+      - name: Lint
+        run: uv run ruff check src tests scripts
+      - name: Mutation patterns still match the code (fast; no tests run)
+        run: uv run python scripts/mutation_check.py --check
+      - name: Tests (voice-only tests skip themselves without numpy / mlx / macOS tools)
+        run: uv run pytest -q
+
+  macos-full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "uv==${UV_VERSION}"
+      - run: uv sync --locked --extra dev --extra voice
+      - run: uv run ruff check src tests scripts
+      - name: Tests (the real speech model is not cached on a runner, so those tests skip)
+        run: uv run pytest -q
+      # Real-window AX tests need the Accessibility permission, which a hosted runner cannot grant without user
+      # interaction. Run them so the output is visible, but do not fail the job when they cannot get permission.
+      - name: Real-window Accessibility tests (need Accessibility; informational)
+        continue-on-error: true
+        env:
+          JARVIS_MACOS_TESTS: "1"
+        run: uv run pytest -q tests/test_screen_ax_integration.py

@@ -1,0 +1,6 @@
+FROM python:3.13-slim-trixie
+# Dependencies only: no project source is copied in during this network-enabled build step.
+RUN python -m pip install --no-cache-dir --only-binary=:all: httpx pytest ruff numpy build hatchling uv
+RUN apt-get update && apt-get install -y --no-install-recommends git procps
+WORKDIR /work
+ENV HOME=/tmp/jarvis-home PYTHONDONTWRITEBYTECODE=1 HF_HUB_DISABLE_TELEMETRY=1

@@ -1,0 +1,1005 @@
+{
+ "Computer vision is hard": null,
+ "Could you open youtube?": [
+  [
+   "open_url",
+   {
+    "url": "https://www.youtube.com/"
+   }
+  ]
+ ],
+ "I want volume to go up": null,
+ "OPEN GMAIL": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "Open Chrome.": [
+  [
+   "open_app",
+   {
+    "name": "Google Chrome"
+   }
+  ]
+ ],
+ "Open Downloads and Finder.": [
+  [
+   "open_folder",
+   {
+    "name": "downloads"
+   }
+  ],
+  [
+   "open_app",
+   {
+    "name": "Finder"
+   }
+  ]
+ ],
+ "OpenGithub.com": [
+  [
+   "open_url",
+   {
+    "url": "https://github.com"
+   }
+  ]
+ ],
+ "Please launch Slack app": [
+  [
+   "open_app",
+   {
+    "name": "Slack"
+   }
+  ]
+ ],
+ "What did you do?": [
+  [
+   "what_did_you_do",
+   {}
+  ]
+ ],
+ "again and again": null,
+ "back": null,
+ "bring it up on the screen": null,
+ "close tab": [
+  [
+   "tab_nav",
+   {
+    "action": "close_tab"
+   }
+  ]
+ ],
+ "close this tab": [
+  [
+   "tab_nav",
+   {
+    "action": "close_tab"
+   }
+  ]
+ ],
+ "close this tab and that window": null,
+ "cut that": [
+  [
+   "press_keys",
+   {
+    "chord": "cmd+x"
+   }
+  ]
+ ],
+ "cut the cake": null,
+ "delete next word": null,
+ "delete previous three words": [
+  [
+   "edit_text",
+   {
+    "action": "delete_prev_word",
+    "times": "3"
+   }
+  ]
+ ],
+ "do that again": [
+  [
+   "repeat_last",
+   {
+    "times": "1"
+   }
+  ]
+ ],
+ "do that again three times": [
+  [
+   "repeat_last",
+   {
+    "times": "3"
+   }
+  ]
+ ],
+ "fill the screen": [
+  [
+   "snap_window",
+   {
+    "where": "full"
+   }
+  ]
+ ],
+ "focus on the road": null,
+ "focus telegram": [
+  [
+   "open_app",
+   {
+    "name": "Telegram"
+   }
+  ]
+ ],
+ "go back": [
+  [
+   "chrome_tab",
+   {
+    "action": "back"
+   }
+  ]
+ ],
+ "go to gmail": [
+  [
+   "switch_tab",
+   {
+    "query": "gmail"
+   }
+  ]
+ ],
+ "go to hell then close this tab": null,
+ "go to jira": null,
+ "go to sleep": null,
+ "go to the beginning of the line": [
+  [
+   "edit_text",
+   {
+    "action": "line_start",
+    "times": "1"
+   }
+  ]
+ ],
+ "go to the end of the line": [
+  [
+   "edit_text",
+   {
+    "action": "line_end",
+    "times": "1"
+   }
+  ]
+ ],
+ "go to the store and open notes": null,
+ "help": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "hide chrome": [
+  [
+   "hide_app",
+   {
+    "name": "Google Chrome"
+   }
+  ]
+ ],
+ "hide the evidence": null,
+ "hide this app": [
+  [
+   "hide_app",
+   {
+    "name": ""
+   }
+  ]
+ ],
+ "how do I use this": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "launching spotify": [
+  [
+   "open_app",
+   {
+    "name": "Spotify"
+   }
+  ]
+ ],
+ "left half": [
+  [
+   "snap_window",
+   {
+    "where": "left"
+   }
+  ]
+ ],
+ "left half of the pizza": null,
+ "louder": [
+  [
+   "volume_step",
+   {
+    "delta": "10"
+   }
+  ]
+ ],
+ "maximize": [
+  [
+   "snap_window",
+   {
+    "where": "full"
+   }
+  ]
+ ],
+ "maximize profits": null,
+ "minimize window": [
+  [
+   "minimize_window",
+   {}
+  ]
+ ],
+ "mute": [
+  [
+   "mute",
+   {
+    "state": "on"
+   }
+  ]
+ ],
+ "mute my microphone please now and forever": null,
+ "new tab": [
+  [
+   "tab_nav",
+   {
+    "action": "new_tab"
+   }
+  ]
+ ],
+ "next tab twice": [
+  [
+   "tab_nav",
+   {
+    "action": "next_tab",
+    "times": "2"
+   }
+  ]
+ ],
+ "open": null,
+ "open   gmail": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "open Gmail, LinkedIn, GitHub and Google Calendar": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://www.linkedin.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://github.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://calendar.google.com/"
+   }
+  ]
+ ],
+ "open a new tab": [
+  [
+   "tab_nav",
+   {
+    "action": "new_tab"
+   }
+  ]
+ ],
+ "open activity moniter": null,
+ "open alacritty": [
+  [
+   "open_app",
+   {
+    "name": "Alacritty"
+   }
+  ]
+ ],
+ "open alacrity": null,
+ "open automater": null,
+ "open calendar": [
+  [
+   "open_url",
+   {
+    "url": "https://calendar.google.com/"
+   }
+  ]
+ ],
+ "open calender": [
+  [
+   "open_url",
+   {
+    "url": "https://calendar.google.com/"
+   }
+  ]
+ ],
+ "open chrome and gmail and linkedin": [
+  [
+   "open_app",
+   {
+    "name": "Google Chrome"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://www.linkedin.com/"
+   }
+  ]
+ ],
+ "open contract": [
+  [
+   "open_app",
+   {
+    "name": "Contacts"
+   }
+  ]
+ ],
+ "open crome": [
+  [
+   "open_app",
+   {
+    "name": "Google Chrome"
+   }
+  ]
+ ],
+ "open disc utility": null,
+ "open docker": [
+  [
+   "open_app",
+   {
+    "name": "Docker"
+   }
+  ]
+ ],
+ "open dockr": null,
+ "open documents and desktop": [
+  [
+   "open_folder",
+   {
+    "name": "documents"
+   }
+  ],
+  [
+   "open_folder",
+   {
+    "name": "desktop"
+   }
+  ]
+ ],
+ "open downloads": [
+  [
+   "open_folder",
+   {
+    "name": "downloads"
+   }
+  ]
+ ],
+ "open finders.": [
+  [
+   "open_app",
+   {
+    "name": "Finder"
+   }
+  ]
+ ],
+ "open finer": [
+  [
+   "open_app",
+   {
+    "name": "Finder"
+   }
+  ]
+ ],
+ "open germinal": null,
+ "open github.com": [
+  [
+   "open_url",
+   {
+    "url": "https://github.com"
+   }
+  ]
+ ],
+ "open github.com/example-org/example-repo": [
+  [
+   "open_url",
+   {
+    "url": "https://github.com/example-org/example-repo"
+   }
+  ]
+ ],
+ "open gmail": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "open gmail ...": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "open gmail and the pod bay doors": null,
+ "open gmail, linkedin and github": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://www.linkedin.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://github.com/"
+   }
+  ]
+ ],
+ "open hacker news and reddit": [
+  [
+   "open_url",
+   {
+    "url": "https://news.ycombinator.com/"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://www.reddit.com/"
+   }
+  ]
+ ],
+ "open it": null,
+ "open item": null,
+ "open iter": null,
+ "open leather": null,
+ "open linkdin": [
+  [
+   "open_url",
+   {
+    "url": "https://www.linkedin.com/"
+   }
+  ]
+ ],
+ "open lock": null,
+ "open note": [
+  [
+   "open_app",
+   {
+    "name": "Notes"
+   }
+  ]
+ ],
+ "open notes": [
+  [
+   "open_app",
+   {
+    "name": "Notes"
+   }
+  ]
+ ],
+ "open opener": null,
+ "open password": null,
+ "open passwords": [
+  [
+   "open_app",
+   {
+    "name": "Passwords"
+   }
+  ]
+ ],
+ "open pasword": null,
+ "open preveiw": [
+  [
+   "open_app",
+   {
+    "name": "Preview"
+   }
+  ]
+ ],
+ "open review": null,
+ "open saved messages": null,
+ "open scren sharing": null,
+ "open script editor": [
+  [
+   "open_app",
+   {
+    "name": "Script Editor"
+   }
+  ]
+ ],
+ "open scripts editor": null,
+ "open sesame": null,
+ "open short cuts": null,
+ "open sistem settings": null,
+ "open slack and gmail": [
+  [
+   "open_app",
+   {
+    "name": "Slack"
+   }
+  ],
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "open spotifi": [
+  [
+   "open_app",
+   {
+    "name": "Spotify"
+   }
+  ]
+ ],
+ "open spotify": [
+  [
+   "open_app",
+   {
+    "name": "Spotify"
+   }
+  ]
+ ],
+ "open system settings": [
+  [
+   "open_app",
+   {
+    "name": "System Settings"
+   }
+  ]
+ ],
+ "open telegram": [
+  [
+   "open_app",
+   {
+    "name": "Telegram"
+   }
+  ]
+ ],
+ "open telegram.": [
+  [
+   "open_app",
+   {
+    "name": "Telegram"
+   }
+  ]
+ ],
+ "open term": null,
+ "open terminals": [
+  [
+   "open_app",
+   {
+    "name": "Terminal"
+   }
+  ]
+ ],
+ "open terminl": null,
+ "open the Gmail": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "open the calendar app": [
+  [
+   "open_app",
+   {
+    "name": "Calendar"
+   }
+  ]
+ ],
+ "open the door and gmail": null,
+ "open the downloads folder": [
+  [
+   "open_folder",
+   {
+    "name": "downloads"
+   }
+  ]
+ ],
+ "open the pod bay doors": null,
+ "open warpp": null,
+ "open xylophone": null,
+ "open youtube": [
+  [
+   "open_url",
+   {
+    "url": "https://www.youtube.com/"
+   }
+  ]
+ ],
+ "open, gmail": [
+  [
+   "open_url",
+   {
+    "url": "https://mail.google.com/"
+   }
+  ]
+ ],
+ "openai.com": [
+  [
+   "open_url",
+   {
+    "url": "https://openai.com"
+   }
+  ]
+ ],
+ "opened down notes.": [
+  [
+   "open_app",
+   {
+    "name": "Notes"
+   }
+  ]
+ ],
+ "opened notes": [
+  [
+   "open_app",
+   {
+    "name": "Notes"
+   }
+  ]
+ ],
+ "opengoogle.com": [
+  [
+   "open_url",
+   {
+    "url": "https://google.com"
+   }
+  ]
+ ],
+ "page down three times": [
+  [
+   "scroll",
+   {
+    "amount": "page",
+    "direction": "down",
+    "times": "3"
+   }
+  ]
+ ],
+ "paste as plain text": [
+  [
+   "press_keys",
+   {
+    "chord": "cmd+opt+shift+v"
+   }
+  ]
+ ],
+ "press enter three times": [
+  [
+   "press_keys",
+   {
+    "chord": "return",
+    "times": "3"
+   }
+  ]
+ ],
+ "press tab three times": [
+  [
+   "press_keys",
+   {
+    "chord": "tab",
+    "times": "3"
+   }
+  ]
+ ],
+ "press tab twenty times": [
+  [
+   "press_keys",
+   {
+    "chord": "tab",
+    "times": "20"
+   }
+  ]
+ ],
+ "pull up a chair": null,
+ "pull up my inbox": null,
+ "quieter": [
+  [
+   "volume_step",
+   {
+    "delta": "-10"
+   }
+  ]
+ ],
+ "redo": [
+  [
+   "press_keys",
+   {
+    "chord": "cmd+shift+z"
+   }
+  ]
+ ],
+ "refresh my memory about the plan": null,
+ "refresh the page": [
+  [
+   "chrome_tab",
+   {
+    "action": "reload"
+   }
+  ]
+ ],
+ "reload": [
+  [
+   "chrome_tab",
+   {
+    "action": "reload"
+   }
+  ]
+ ],
+ "restore window": [
+  [
+   "snap_window",
+   {
+    "where": "restore"
+   }
+  ]
+ ],
+ "right half": [
+  [
+   "snap_window",
+   {
+    "where": "right"
+   }
+  ]
+ ],
+ "scroll down twice": [
+  [
+   "scroll",
+   {
+    "amount": "small",
+    "direction": "down",
+    "times": "2"
+   }
+  ]
+ ],
+ "select line": [
+  [
+   "edit_text",
+   {
+    "action": "select_line",
+    "times": "1"
+   }
+  ]
+ ],
+ "select next two words": [
+  [
+   "edit_text",
+   {
+    "action": "select_next_word",
+    "times": "2"
+   }
+  ]
+ ],
+ "select previous word": [
+  [
+   "edit_text",
+   {
+    "action": "select_prev_word",
+    "times": "1"
+   }
+  ]
+ ],
+ "set volume to 35%": [
+  [
+   "set_volume",
+   {
+    "level": "35"
+   }
+  ]
+ ],
+ "set volume to fifty": [
+  [
+   "set_volume",
+   {
+    "level": "fifty"
+   }
+  ]
+ ],
+ "show commands": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "started telegram": [
+  [
+   "open_app",
+   {
+    "name": "Telegram"
+   }
+  ]
+ ],
+ "starting over": null,
+ "switch to bank": null,
+ "switch to finder": [
+  [
+   "open_app",
+   {
+    "name": "Finder"
+   }
+  ]
+ ],
+ "switch to finder.": [
+  [
+   "open_app",
+   {
+    "name": "Finder"
+   }
+  ]
+ ],
+ "switch to the jira tab": [
+  [
+   "switch_tab",
+   {
+    "query": "jira"
+   }
+  ]
+ ],
+ "switch to the jira tab and close this tab": [
+  [
+   "switch_tab",
+   {
+    "query": "jira"
+   }
+  ],
+  [
+   "tab_nav",
+   {
+    "action": "close_tab"
+   }
+  ]
+ ],
+ "switch to the jira tab and reload": [
+  [
+   "switch_tab",
+   {
+    "query": "jira"
+   }
+  ],
+  [
+   "chrome_tab",
+   {
+    "action": "reload"
+   }
+  ]
+ ],
+ "take me to church": null,
+ "take me to the Jira board": null,
+ "take me to the github tab": [
+  [
+   "switch_tab",
+   {
+    "query": "github"
+   }
+  ]
+ ],
+ "turn the page": null,
+ "turn the volume down": [
+  [
+   "volume_step",
+   {
+    "delta": "-10"
+   }
+  ]
+ ],
+ "unmute": [
+  [
+   "mute",
+   {
+    "state": "off"
+   }
+  ]
+ ],
+ "volume 120": [
+  [
+   "set_volume",
+   {
+    "level": "120"
+   }
+  ]
+ ],
+ "volume down": [
+  [
+   "volume_step",
+   {
+    "delta": "-10"
+   }
+  ]
+ ],
+ "volume up": [
+  [
+   "volume_step",
+   {
+    "delta": "10"
+   }
+  ]
+ ],
+ "what can I say": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "what can you do": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "what did you do": [
+  [
+   "what_did_you_do",
+   {}
+  ]
+ ],
+ "what did you do yesterday": null,
+ "what did you do, then open gmail": null,
+ "what did you just do": [
+  [
+   "what_did_you_do",
+   {}
+  ]
+ ],
+ "what do you do": [
+  [
+   "show_help",
+   {}
+  ]
+ ],
+ "what is the weather": null,
+ "what is the weather and open gmail": null,
+ "what was that": [
+  [
+   "what_did_you_do",
+   {}
+  ]
+ ],
+ "what was that noise": null,
+ "write a mail to bob": null,
+ "write a mail to bob and alice": null
+}

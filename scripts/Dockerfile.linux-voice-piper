@@ -1,0 +1,12 @@
+# Optional: adds piper (a SEPARATE GPL-3.0-or-later program, run only as a subprocess; never imported or linked by
+# Jarvis) and one voice, to test JARVIS_TTS_ENGINE=piper. Build after Dockerfile.linux-voice:
+#   docker build -f scripts/Dockerfile.linux-voice-piper -t jarvis-linux-voice-piper scripts
+FROM jarvis-linux-voice
+RUN python -m pip install --no-cache-dir "piper-tts==1.8.0"
+RUN python - <<'PY'
+from huggingface_hub import hf_hub_download
+rev = "5ec43b186ef915a195d3ddbcfd9916e76c503c3f"
+for f in ("en_US-lessac-medium.onnx", "en_US-lessac-medium.onnx.json"):
+    print(hf_hub_download("rhasspy/piper-voices", "en/en_US/lessac/medium/" + f, revision=rev, local_dir="/opt/piper"))
+PY
+RUN echo "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f  /opt/piper/en/en_US/lessac/medium/en_US-lessac-medium.onnx" | sha256sum -c -

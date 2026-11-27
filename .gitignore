@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config.local.toml
+
+# Recorded audio and model weights
+*.wav
+*.m4a
+models/
+
+# Runtime state, recordings and generated build artifacts
+*.mp3
+*.flac
+*.ogg
+*.jsonl
+*.jsonl.*
+*.log
+*.sqlite*
+*.db
+.cache/
+.runtime/
+state/
+recordings/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+scratchpad/

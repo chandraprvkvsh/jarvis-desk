@@ -1,0 +1,21 @@
+# Linux desktop-control end-to-end image: a virtual X server (Xvfb), a light EWMH window manager (openbox), xdotool,
+# wmctrl, xterm and a GTK3 test program, and the AT-SPI stack (at-spi2-core, python3-gi, gir1.2-atspi-2.0).
+# Dependencies only: no project source is copied in at build time (the tree is copied into a container at run time).
+#
+#   docker build -f scripts/Dockerfile.linux-e2e -t jarvis-linux-e2e scripts
+#   scripts/linux_e2e.sh            # copies the tree in (no host mounts), runs everything under Xvfb, prints output
+ARG UBUNTU=26.04
+FROM ubuntu:${UBUNTU}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 python3-venv python3-pip python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0 at-spi2-core \
+        xvfb xauth xdotool wmctrl xterm x11-apps x11-utils x11-xserver-utils openbox scrot imagemagick \
+        dbus dbus-x11 libglib2.0-bin xdg-utils ydotool grim xclip procps ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+# The venv sees the system python3-gi (PyGObject and libatspi are apt packages, not pip dependencies).
+RUN python3 -m venv --system-site-packages /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir httpx pytest ruff uv
+ENV PATH=/opt/venv/bin:$PATH HOME=/tmp/jarvis-home PYTHONDONTWRITEBYTECODE=1 NO_AT_BRIDGE=0 \
+    GTK_A11Y=atspi LIBGL_ALWAYS_SOFTWARE=1
+RUN mkdir -p /tmp/jarvis-home /work
+WORKDIR /work

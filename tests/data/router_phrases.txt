@@ -1,0 +1,180 @@
+# One phrase per line. tests/data/router_golden.json holds the router's recorded answer for each (apps are a fixed fake set).
+# `.venv/bin/python tests/make_golden.py`, READ the diff, and commit it: a changed route is a decision, not an accident.
+# --- README quick commands
+open gmail
+open gmail, linkedin and github
+open Gmail, LinkedIn, GitHub and Google Calendar
+open hacker news and reddit
+open youtube
+open slack and gmail
+open chrome and gmail and linkedin
+open the calendar app
+open calendar
+open downloads
+open the downloads folder
+open documents and desktop
+open telegram
+open spotify
+volume up
+volume down
+turn the volume down
+louder
+quieter
+set volume to 35%
+set volume to fifty
+volume 120
+mute
+unmute
+new tab
+open a new tab
+close this tab
+close tab
+reload
+refresh the page
+go back
+what can I say
+what can you do
+help
+show commands
+how do I use this
+switch to the jira tab
+go to gmail
+switch to finder
+focus telegram
+take me to the github tab
+open telegram.
+open saved messages
+open finders.
+switch to finder.
+opened down notes.
+Open Downloads and Finder.
+bring it up on the screen
+# --- tenses, plurals, typos, glued words
+opened notes
+launching spotify
+started telegram
+open note
+open notes
+open calender
+open crome
+open spotifi
+open preveiw
+open finer
+open linkdin
+OpenGithub.com
+openai.com
+opengoogle.com
+open github.com
+open github.com/example-org/example-repo
+# --- near-misses that must NOT open anything
+open item
+open term
+open iter
+open germinal
+open terminl
+open terminals
+open lock
+open review
+open contract
+open leather
+open scripts editor
+open script editor
+open automater
+open activity moniter
+open short cuts
+open password
+open passwords
+open pasword
+open disc utility
+open alacrity
+open alacritty
+open dockr
+open docker
+open scren sharing
+open warpp
+open sistem settings
+open system settings
+open xylophone
+open sesame
+open opener
+starting over
+open the pod bay doors
+open
+open it
+open the door and gmail
+open gmail and the pod bay doors
+# --- steps that must not be guessed
+go to hell then close this tab
+take me to church
+pull up a chair
+focus on the road
+go to the store and open notes
+go to sleep
+go to jira
+switch to bank
+take me to the Jira board
+pull up my inbox
+switch to the jira tab and close this tab
+switch to the jira tab and reload
+# --- ambient talk and chatter
+Computer vision is hard
+what is the weather
+write a mail to bob
+write a mail to bob and alice
+what is the weather and open gmail
+back
+turn the page
+I want volume to go up
+close this tab and that window
+refresh my memory about the plan
+mute my microphone please now and forever
+# --- STT oddities
+Open Chrome.
+open the Gmail
+Please launch Slack app
+Could you open youtube?
+OPEN GMAIL
+open   gmail
+open gmail ...
+open, gmail
+# --- everyday commands: snapping, edits, text editing, counts, repeats, hide/minimize (and near misses that must not be)
+left half
+right half
+maximize
+fill the screen
+restore window
+minimize window
+hide this app
+hide chrome
+hide the evidence
+cut that
+redo
+paste as plain text
+select previous word
+select next two words
+delete previous three words
+delete next word
+go to the end of the line
+go to the beginning of the line
+select line
+press tab three times
+press enter three times
+press tab twenty times
+scroll down twice
+page down three times
+next tab twice
+do that again
+do that again three times
+again and again
+left half of the pizza
+maximize profits
+cut the cake
+# --- what did you do (read-only account of the last commands; whole sentence only)
+what did you do
+what did you just do
+what was that
+What did you do?
+what did you do yesterday
+what was that noise
+what did you do, then open gmail
+what do you do

@@ -1,0 +1,61 @@
+[project]
+name = "jarvis-desk"
+version = "0.1.0"
+description = "Jarvis Desk: configurable voice and desktop assistant for macOS and Linux"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+voice = [
+    "parakeet-mlx>=0.5; sys_platform == 'darwin'",
+    "sounddevice>=0.5",
+    "numpy>=1.26",
+    "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-applicationservices>=10; sys_platform == 'darwin'",
+]
+# Linux desktop control needs no pip packages: xdotool, wmctrl, ydotool, grim/scrot are system programs and PyGObject +
+# libatspi are system packages (AT-SPI). Install them with apt, see `jarvis doctor` and the README:
+#   sudo apt install xdotool wmctrl xdg-utils at-spi2-core python3-gi gir1.2-atspi-2.0 scrot   (X11)
+#   sudo apt install ydotool grim at-spi2-core python3-gi gir1.2-atspi-2.0                     (Wayland)
+# The extra exists so `pip install jarvis-desk[linux]` is valid and documents this; it adds nothing.
+linux = []
+# Linux voice: open engines only (faster-whisper/CTranslate2 and VOSK). Also install: sudo apt install espeak-ng alsa-utils libportaudio2
+voice-linux = [
+    "faster-whisper>=1.2.1,<2",
+    "vosk>=0.3.45,<0.4",
+    "sounddevice>=0.5",
+    "numpy>=1.26",
+    "huggingface_hub>=0.24",
+]
+
+[project.scripts]
+jarvis = "jarvis.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jarvis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "session(kind): run this Linux test as the given session kind (x11 or wayland); default x11",
+    "linux_e2e: real X server end-to-end test (Docker, scripts/Dockerfile.linux-e2e); skipped elsewhere",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S603", "S607"]  # we deliberately run fixed argv lists via subprocess, never a shell
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S311"]

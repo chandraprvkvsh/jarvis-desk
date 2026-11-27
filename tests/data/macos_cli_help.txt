@@ -1,0 +1,37 @@
+usage: jarvis [-h] [--dry-run] [--offline] [--wav FILE] [--ptt] [--listen] [--wake WAKE]
+              [--session-minutes N] [--no-wake] [--speak] [--quiet] [--no-alerts] [--force]
+              [--yes] [--show-heard] [--no-boost] [--vision] [--no-screen] [--keep-warm SECONDS]
+              [command ...]
+
+positional arguments:
+  command              a command to run, 'doctor', 'trust', 'set-endpoint' or 'command'
+
+options:
+  -h, --help           show this help message and exit
+  --dry-run            print actions instead of executing them
+  --offline            router only; never call the model
+  --wav FILE           transcribe this audio file and run it as the command
+  --ptt                push-to-talk from the microphone (Enter to start/stop)
+  --listen             hands-free: always listening, wake phrase, dictation
+  --wake WAKE          wake word for --listen (default: jarvis)
+  --session-minutes N  --listen: after the wake word, simple commands need no wake word for N
+                       minutes (default 0; 0 = always say it)
+  --no-wake            --listen without a wake word (any speech is a command)
+  --speak              also read successful replies aloud (failures are spoken by default)
+  --quiet              no sound at all: no cues, no spoken failures
+  --no-alerts          --listen: do not watch for Claude Code / codex alerts (also:
+                       JARVIS_ALERTS=off)
+  --force              set-endpoint: save even if the new endpoint fails the check
+  --yes                set-endpoint: do not ask before testing a new host
+  --show-heard         --listen: print ignored speech to stdout (Jarvis does not store it; a
+                       launchd log or redirect would)
+  --no-boost           do not bias speech recognition toward known names
+  --vision             sends a screenshot of the front window to your model, needs Screen
+                       Recording
+  --no-screen          refuse every 'click ...' command (no screen reading)
+  --keep-warm SECONDS  re-prime the model's prompt cache after this much idle time (0 = off)
+
+Audio cues (--listen): a short sound for every command; a failed command also says what went wrong
+and what to do next (the same line at most once in 10 s); --speak also reads successful replies;
+--quiet turns all sound off. Only fixed lines are spoken, never page or window titles, links or
+what the model said, and the microphone is muted while speaking.
