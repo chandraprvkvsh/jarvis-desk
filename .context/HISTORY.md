@@ -1,5 +1,10 @@
 # Work history
 
+## 2026-12-07T14:25:58Z — requested PR opened
+- Branch/base: fix/isolate-linux-voice-test-config / bd1fea475823077cf409c2a371df765aa38a3c93. Tested source commit pushed; PR https://github.com/chandraprvkvsh/jarvis-desk/pull/1 is draft due unresolved default CPU budgets.
+- Changed: checkpoint publication metadata only; source/test results unchanged. No tests repeated for documentation-only handoff. Private configuration excluded; no automatic merge.
+- Next: Investigate default screen-fuzz CPU budgets before promoting the draft; real mic/native Wayland limitations remain. Start with a thermal-limited profile of the two failing screen-fuzz tests.
+
 ## 2026-12-07T14:15:54Z — configuration isolation verified; timing failures remain
 - Branch/base: fix/isolate-linux-voice-test-config / 9d9e0f54831a02e72e4dfca3e9b7ce63e63873a9.
 - Changed: tests/conftest.py isolates the voice module's imported default paths too; context/startup guidance.
