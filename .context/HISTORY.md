@@ -1,5 +1,10 @@
 # Work history
 
+## 2026-12-08T01:34:04Z — portable matching optimization fixes default timing failures
+- Branch/base: fix/isolate-linux-voice-test-config / 06bfc85a3d99804a71ac9a531588cd6e463cf720. Changed shared screen resolver, cost regressions, mutation-pattern anchors and CI OS matrix; Mac voice/AX/desktop implementations unchanged.
+- Verification: regressions failed before fix; full Linux 4,970 passed, 61 skipped, 23 deselected, 17 xfailed, 1 GLib warning (106.31s), original CPU budgets, no CI flag. Ruff and 675-pattern consistency passed. Diagnostic profile interrupted after 122.74s; partial data identified matching cost, not counted as a test pass. Native Mac CI pending.
+- Next: publish tested existing-PR update, collect native Mac result before draft promotion; no merge.
+
 ## 2026-12-07T14:25:58Z — requested PR opened
 - Branch/base: fix/isolate-linux-voice-test-config / bd1fea475823077cf409c2a371df765aa38a3c93. Tested source commit pushed; PR https://github.com/chandraprvkvsh/jarvis-desk/pull/1 is draft due unresolved default CPU budgets.
 - Changed: checkpoint publication metadata only; source/test results unchanged. No tests repeated for documentation-only handoff. Private configuration excluded; no automatic merge.

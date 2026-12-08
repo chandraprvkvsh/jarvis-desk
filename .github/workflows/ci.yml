@@ -1,6 +1,6 @@
 name: ci
 
-# Core checks run on Linux; hardware-dependent macOS checks are opt-in.
+# Portable core checks run on both OSes; real macOS hardware checks stay opt-in.
 on:
   pull_request:
   push:
@@ -19,11 +19,13 @@ env:
 
 jobs:
   core:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
+        os: [ubuntu-latest, macos-15]
         python-version: ["3.11", "3.12"]
     steps:
       # Actions are pinned to commit SHAs (tag in the comment), not moving tags.
