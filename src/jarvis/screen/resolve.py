@@ -138,26 +138,32 @@ def _stem(w: str) -> str:
 def _score(target: str, e: Element) -> float:
     best = 0.0
     page_text = e.role == "Link" or e.in_web  # where a sentence-long label is someone else's text (a subject line)
+    target_words = target.split()
+    tw = [_stem(w) for w in target_words]
+    target_stems = set(tw)
+    target_has_negation = bool(_NEGATIONS.intersection(target_words))
     for rank, name in enumerate(e.names()):
         n = normalise(name)
         if not n:
             continue
-        tw, nw = [_stem(w) for w in target.split()], [_stem(w) for w in n.split()]
-        negated = n.startswith(("dont ", "do not ", "never ")) and not (_NEGATIONS & set(target.split()))
+        nw = [_stem(w) for w in n.split()]
+        name_stems = set(nw)
+        negated = n.startswith(("dont ", "do not ", "never ")) and not target_has_negation
         if target == n:
             s = 1.0
         elif tw == nw:
             s = 0.92  # same words but for an ending ("columns"); a label that says it exactly still wins
-        elif tw and set(tw) <= set(nw) and (
-                not page_text or len(nw) <= _SUBSET_FREE or len(set(tw)) * _SUBSET_COVER >= len(nw)):  # fmt: skip
+        elif tw and target_stems <= name_stems and (
+                not page_text or len(nw) <= _SUBSET_FREE or len(target_stems) * _SUBSET_COVER >= len(nw)):  # fmt: skip
             s = 0.9 - 0.02 * min(5, len(nw) - len(tw))  # the label says more than the user did
-        elif len(n) >= 3 and set(nw) <= set(tw) and len(tw) <= len(nw) + 2:
+        elif len(n) >= 3 and name_stems <= target_stems and len(tw) <= len(nw) + 2:
             s = MATCH_MIN  # the user said more than the label does ("send message" for "Send")
-        else:
+        elif len(n) >= 4 and target[:1] == n[:1]:
             ratio = SequenceMatcher(None, target, n).ratio()
-            same_start = target[:1] == n[:1]
-            ok = ratio >= FUZZY_MIN and len(n) >= 4 and same_start  # a misheard word, not a guess
+            ok = ratio >= FUZZY_MIN  # a misheard word, not a guess
             s = MATCH_MIN + 0.1 * (ratio - FUZZY_MIN) / (1 - FUZZY_MIN) if ok else 0.0
+        else:
+            s = 0.0
         if negated:  # "allow" must never pick "Don't Allow"
             s = 0.0
         best = max(best, s * (0.95 if rank else 1.0))  # the primary label beats an alias

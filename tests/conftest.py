@@ -125,6 +125,8 @@ def isolate_user_files(tmp_path_factory, monkeypatch):
     monkeypatch.setattr("jarvis.hooks.CLAUDE_SETTINGS", base / "claude" / "settings.json")
     monkeypatch.setattr("jarvis.hooks.CODEX_CONFIG", base / "codex" / "config.toml")
     monkeypatch.setattr("jarvis.config.DEFAULT_ENV_FILES", (base / "a.env", base / "b.env"))
+    # The voice module imports the tuple; isolate its copy as well.
+    monkeypatch.setattr("jarvis.linux_voice.DEFAULT_ENV_FILES", (base / "a.env", base / "b.env"))
     monkeypatch.setattr("jarvis.endpoint.TARGET", base / "model.env")
     monkeypatch.setattr("jarvis.router.installed_apps", lambda *a, **k: {})
     monkeypatch.setenv("JARVIS_SCREEN_TRUST_FILE", str(base / "screen_apps"))
